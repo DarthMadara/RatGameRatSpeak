@@ -1,0 +1,10 @@
+Rat Speak 0.1.0 - Public Beta
+Author: Madara. MIT license. Steam build 27255890.
+
+Promoted from the author's successfully live-tested dev.4 candidate.
+Gameplay implementations, protocols, compatibility guards and safety cleanup
+are frozen. Updated production versions/author/release metadata and sanitized
+debug paths. Detailed diagnostics default OFF; troubleshooting options remain.
+The optional PM bridge retains the dev.5 identity and adds the exact validated
+PM 0.3.0 identity. MIT license is now included. No client-side mod is required.
+Retains the tested AudioGenerator signature/visibility/positional binding fixes.

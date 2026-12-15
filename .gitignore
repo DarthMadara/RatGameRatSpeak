@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/.cache/
+*.pdb
+*.log
+*.cfg
+*.sav
+.vs/

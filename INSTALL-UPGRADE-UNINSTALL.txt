@@ -1,0 +1,47 @@
+INSTALL / UPGRADE / UNINSTALL - Rat Speak 0.1.0
+Author: Madara. Channel: Public Beta. License: MIT.
+
+INSTALL
+1. Close Rat Game. Confirm Steam build 27255890 and a working Windows x64
+   BepInEx 5.4.23.5 Mono installation. Obtain prerequisites separately.
+2. Extract RatSpeak-0.1.0-PublicBeta.zip into the Rat Game installation directory (the folder
+   containing Rat Game.exe). Retain the BepInEx and docs directory structure.
+   The installed plugin must be exactly BepInEx/plugins/RatSpeak/RatSpeak.dll.
+3. Start normally yourself, check the production version/initialization in logs,
+   then configure the explicit opt-in setting described in CONFIGURATION.txt.
+   No loader, native game files, launch scripts or other mod DLLs are included.
+
+UPGRADE / ROLLBACK
+Close the game first. Back up your existing RatSpeak.dll, this mod's
+BepInEx/config/madara.ratspeak.cfg, and any host-local moderation ban files plus
+their .bak backups. Store rollback copies OUTSIDE BepInEx/plugins; renaming a
+DLL or putting it in a nested backup folder there does not disable discovery.
+Replace this mod's DLL in the exact path above; remove duplicate old copies.
+Do not delete or overwrite configs/bans. The ZIP ships neither. Saved choices
+are preserved; troubleshooting enabled in an earlier test remains enabled until
+you explicitly turn it off. Other mods/loader files need no replacement.
+To roll back, close the game and restore the prior compatible DLL; restore backed
+up settings only if you intentionally want those prior values. Older packages
+targeting another Steam build remain incompatible even when preserved.
+Private Rat Speak prototypes used a 0.2.0 internal loader label; public Rat Speak
+0.1.0 is intentional. Remove all duplicate private DLLs and confirm the new
+informational/startup version rather than comparing that old loader label alone.
+
+UNINSTALL / DISABLE
+Close the game. Remove or move only this mod's DLL OUTSIDE BepInEx/plugins.
+You may remove docs/RatSpeak separately. Keep settings and ban data for
+future use; disabling this plugin does not require deleting BepInEx or other
+mods. Rat Speak can also be switched off with its host lobby checkbox/Enabled.
+Removing Public Matchmaking also removes its moderation enforcement while absent;
+preserved ban files are read again when the mod is restored. Back them up before
+any intentional permanent data deletion. Removing Rat Speak restores its native
+voice path on the next normal startup; it does not alter PM bans or settings.
+
+SUPPORTED PAIR / PRIVATE-CANDIDATE UPGRADE
+The supported public pair is Public Matchmaking 0.3.0 + Rat Speak 0.1.0.
+Rat Speak 0.1.0 also accepts the exact audited PM dev.5 assembly. Unknown PM
+assemblies are refused. Old Rat Speak dev.4 does not recognize rebuilt PM 0.3.0;
+when upgrading both mods, replace both DLLs with the game closed before launching.
+Do not disable or patch out guards. These ZIPs do not bundle or require each
+other. Existing protocol, matchmaking/Community Activity/Hangout/moderation,
+voice policies and local ban/config formats are preserved.

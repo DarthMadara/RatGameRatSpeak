@@ -1,0 +1,7 @@
+AI USAGE DISCLOSURE
+Madara is the author of this unofficial community mod. OpenAI Codex assisted
+programming, compatibility analysis, debugging, testing and documentation.
+No AI-generated artwork or third-party asset packs are included. Native game
+UI and audio are provided by the installed game and are not redistributed.
+This mod is not endorsed by Sokpop. The MIT license covers this mod's code and
+documentation, not Rat Game, Unity, BepInEx or other third-party components.

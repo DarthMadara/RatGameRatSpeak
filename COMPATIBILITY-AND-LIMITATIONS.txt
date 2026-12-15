@@ -1,0 +1,55 @@
+SUPPORTED ENVIRONMENT
+Rat Game on Windows x64, Steam build 27255890. Tested loader: BepInEx 5.4.23.5
+(x64, Mono). The game's Unity version is 6000.2.6f1. Use the exact supported game
+build; compatibility guards deliberately refuse unknown native assemblies/builds.
+BepInEx, Harmony and all game/Unity/Dissonance/FMOD assemblies are external
+prerequisites. They are not bundled. BepInEx 6, other operating systems, other
+Steam builds, modified native assemblies and other mod combinations are unverified.
+Official loader project: https://github.com/BepInEx/BepInEx
+
+SUPPORTED PAIR / PRIVATE-CANDIDATE UPGRADE
+The supported public pair is Public Matchmaking 0.3.0 + Rat Speak 0.1.0.
+Rat Speak 0.1.0 also accepts the exact audited PM dev.5 assembly. Unknown PM
+assemblies are refused. Old Rat Speak dev.4 does not recognize rebuilt PM 0.3.0;
+when upgrading both mods, replace both DLLs with the game closed before launching.
+Do not disable or patch out guards. These ZIPs do not bundle or require each
+other. Existing protocol, matchmaking/Community Activity/Hangout/moderation,
+voice policies and local ban/config formats are preserved.
+
+VALIDATION SCOPE
+The author reports successful two-player live multiplayer testing on Steam build
+27255890 with Public Matchmaking dev.5 and Rat Speak dev.4, including combined
+operation and Rat Speak replacement with both host-Chef and remote-Chef roles.
+These public rebuilds freeze those gameplay implementations. Changes are release
+metadata, opt-in diagnostic logging, and the exact PM release identity added to
+Rat Speak's existing compatibility guard. Final regression, native patch
+initialization and coexistence checks were performed offline on these rebuilds;
+the public rebuilds have not had a separate live multiplayer session.
+
+REMAINING MULTIPLAYER COVERAGE
+The reported two-player tests do not establish exhaustive coverage of: three or
+more peers; multiple simultaneous remote speakers/Chefs; reconnects, host loss,
+role/death/spectator handoffs at every transition; long sessions; packet loss,
+latency/network recovery; Steam outages; all maps/themes/modes/locales/resolutions;
+all native invites and stock-client permutations; or unrelated mod combinations.
+Expanded Lobbies, Multi-Chef and NPC/Robo Rats combinations are unverified.
+Offline models/native checks are not live acceptance for these cases.
+
+RAT SPEAK PUBLIC BETA LIMITATIONS
+This is a host-controlled gameplay voice rule, not encryption, a secure voice
+channel or a privacy guarantee. The host still receives/decodes speech to detect
+activity. A modified host/client, buffered audio or an unverified transition can
+defeat expectations of secrecy. Out-of-game voice/chat is unaffected. Tell every
+participant the rule before starting; no automatic consent/notification protocol
+is added. Do not use Rat Speak to protect confidential speech.
+Replacement is intentionally limited to enabled, host-run human Versus rounds.
+Hangout, COOP, bot-Chef rounds and non-host operation retain native voice behavior.
+There is a two-second start/role grace period and conservative transition gates.
+Decoded-activity thresholds and cue cadence may need testing with quiet mics,
+noise, long PTT/silence, different audio devices and simultaneous speakers.
+Silence/quiet signals may not trigger a squeak. Native squeaks are positional
+game audio; RPC API success does not prove remote audibility. Buffered speech,
+role/death/spectator changes, reconnects, missing/duplicate identities and packet
+loss require broader live coverage. Native movement/gameplay remains unchanged.
+The mod does not record voice or packet payloads. Detailed logs retain counters,
+scalar activity levels and identity/role metadata, so inspect logs before sharing.

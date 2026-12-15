@@ -1,0 +1,39 @@
+name: Publish approved v0.1.0
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-approved-v0.1.0.yml'
+      - 'releases/v0.1.0/**'
+      - 'tools/publish-approved.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-approved-v0.1.0
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'DarthMadara/RatGameRatSpeak'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Fetch exact approved source and assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/tarball/$GITHUB_SHA" > "$RUNNER_TEMP/approved-source.tar.gz"
+          mkdir -p "$RUNNER_TEMP/approved-source"
+          tar -xzf "$RUNNER_TEMP/approved-source.tar.gz" --strip-components=1 -C "$RUNNER_TEMP/approved-source"
+      - name: Verify, publish without building, and check public downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/approved-source"
+          python3 tools/publish-approved.py releases/v0.1.0

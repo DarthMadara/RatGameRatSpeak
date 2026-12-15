@@ -1,0 +1,13 @@
+{
+  "tag_name": "v0.1.0",
+  "name": "Rat Speak v0.1.0 \u2014 Public Beta",
+  "draft": false,
+  "prerelease": true,
+  "body_file": "GITHUB-RELEASE.txt",
+  "assets": [
+    "RatSpeak-0.1.0-PublicBeta.zip",
+    "RatSpeak-0.1.0-PublicBeta.zip.sha256"
+  ],
+  "repository": "DarthMadara/RatGameRatSpeak",
+  "make_latest": "false"
+}

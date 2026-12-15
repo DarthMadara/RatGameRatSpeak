@@ -1,0 +1,22 @@
+CONFIGURATION AND TROUBLESHOOTING
+BepInEx/config/madara.ratspeak.cfg is created/read by the host installation.
+New-install defaults:
+ [HostOnly]
+ Enabled = false
+ [Diagnostics]
+ Detailed = false
+ PeriodSeconds = 5
+The host must explicitly enable Rat Speak through the lobby checkbox or Enabled
+= true. Only eligible human Versus rounds activate voice replacement. Existing
+saved values are preserved, including Enabled=true or Detailed=true from a private
+test. The ZIP contains no configuration file and never resets those choices.
+For troubleshooting set Detailed=true and restart normally. Startup records exact
+configuration/build/patch owner identities; periodic reports expose activation,
+identity/roles, routing, playback suppression, scalar activity, cues and PM/start
+coordination. PeriodSeconds is clamped to 2-30 seconds; reports are bounded to
+24 lines per period, with fixed-size counters/caches. Audio callbacks do not log.
+No audio samples, voice content or packet payloads are recorded. Voice names in
+diagnostics use salted session aliases. Logs still contain metadata; redact them
+before sharing. Set Detailed=false after troubleshooting. Initialization failure
+clears activation/playback state and removes Rat Speak's hooks; inspect the error
+instead of weakening compatibility guards. Close the game before editing files.
